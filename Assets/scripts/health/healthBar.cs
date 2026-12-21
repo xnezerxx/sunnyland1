@@ -6,15 +6,31 @@ public class healthBar : MonoBehaviour
     public health playerHealth;
     public Image totalHealthBar;
     public Image currentHealthBar;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
+    // HealthBar.png содержит ровно 10 ячеек сердец -> делим на 10f,
+    // чтобы при startingHealth = 4 отображалось ровно 4 сердца (0.4f)!
+    private const float MaxSlotsInSprite = 10f;
+
     void Start()
     {
-        totalHealthBar.fillAmount = playerHealth.currentHealth / 10;
+        UpdateBar();
     }
 
-    // Update is called once per frame
     void Update()
     {
-        currentHealthBar.fillAmount = playerHealth.currentHealth / 10;
+        UpdateBar();
+    }
+
+    private void UpdateBar()
+    {
+        if (playerHealth == null) return;
+        if (totalHealthBar != null)
+        {
+            totalHealthBar.fillAmount = Mathf.Clamp01(playerHealth.startingHealth / MaxSlotsInSprite);
+        }
+        if (currentHealthBar != null)
+        {
+            currentHealthBar.fillAmount = Mathf.Clamp01(playerHealth.currentHealth / MaxSlotsInSprite);
+        }
     }
 }

@@ -7,7 +7,7 @@ public class Spikes : MonoBehaviour
     {
         if(collision.tag == "Player")
         {
-            collision.GetComponent<health>().TakeDamage(damage);
+            collision.GetComponent<health>()?.TakeDamage(damage, DeathCause.Spikes);
         }
     }
 }

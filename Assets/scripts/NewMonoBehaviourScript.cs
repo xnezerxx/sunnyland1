@@ -42,6 +42,14 @@ public class PlayerController : MonoBehaviour
     [Header("ЭФФЕКТЫ И ЧАСТИЦЫ (Необязательно)")]
     public ParticleSystem dustParticles;
 
+    [Header("ЗВУКИ ИГРОКА")]
+    [Tooltip("AudioSource для коротких звуков (прыжок и т.д.)")]
+    public AudioSource playerAudio;
+    [Tooltip("Звук прыжка")]
+    public AudioClip jumpSound;
+    [Tooltip("Отдельный AudioSource для зацикленного звука ходьбы")]
+    public AudioSource walkSound;
+
     // Внутренние переменные физики и ввода
     private Rigidbody2D rb;
     private Animator anim; // Подключится автоматически, если есть на объекте
@@ -64,6 +72,7 @@ public class PlayerController : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
+        if (playerAudio == null) playerAudio = GetComponent<AudioSource>();
 
         // Настройка физики для идеальной плавности
         rb.interpolation = RigidbodyInterpolation2D.Interpolate;
@@ -86,6 +95,7 @@ public class PlayerController : MonoBehaviour
     {
         // 1. Считывание ввода
         horizontalInput = Input.GetAxisRaw("Horizontal");
+        FootSteps();
 
         // 2. Обработка Таймеров (Койот-тайм и Буфер)
         if (isGrounded)
@@ -189,6 +199,31 @@ public class PlayerController : MonoBehaviour
         jumpBufferCounter = 0f;
         coyoteTimeCounter = 0f;
         CreateDust();
+        if (playerAudio != null && jumpSound != null)
+        {
+            playerAudio.PlayOneShot(jumpSound);
+        }
+    }
+
+    private void FootSteps()
+    {
+        if (walkSound == null) return;
+
+        bool isWalking = isGrounded && Mathf.Abs(horizontalInput) > 0.1f;
+        if (isWalking)
+        {
+            if (!walkSound.isPlaying)
+            {
+                walkSound.Play();
+            }
+        }
+        else
+        {
+            if (walkSound.isPlaying)
+            {
+                walkSound.Stop();
+            }
+        }
     }
 
     private void CheckWallSliding()

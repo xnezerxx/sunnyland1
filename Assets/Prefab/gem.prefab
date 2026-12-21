@@ -82,7 +82,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 4
   m_MaskInteraction: 0
   m_Sprite: {fileID: 8464293083660187474, guid: 2091bb4c5e6f47642b9537607b62cbd6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -186,3 +186,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 780aa8ae0d623574bb7da9997072e4f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gem
+  gemSound: {fileID: 8300000, guid: dc408d8e398e3a047bfad59435ecd19f, type: 3}

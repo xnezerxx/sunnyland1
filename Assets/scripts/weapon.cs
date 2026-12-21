@@ -2,13 +2,24 @@ using UnityEngine;
 
 public class weapon : MonoBehaviour
 {
-   
     public float offset;
     public GameObject bullet;
     public Transform shotPoint;
 
     private float timeBtwShots;
     public float startTimeBtwShots;
+
+    [Header("Звук выстрела")]
+    public AudioSource playerAudio;
+    public AudioClip shootSound;
+
+    void Start()
+    {
+        if (playerAudio == null)
+        {
+            playerAudio = GetComponent<AudioSource>();
+        }
+    }
 
     void Update()
     {
@@ -21,6 +32,10 @@ public class weapon : MonoBehaviour
             if (Input.GetMouseButton(0))
             {
                 Instantiate(bullet, shotPoint.position, transform.rotation);
+                if (playerAudio != null && shootSound != null)
+                {
+                    playerAudio.PlayOneShot(shootSound);
+                }
                 timeBtwShots = startTimeBtwShots;
             }
         }
@@ -30,4 +45,3 @@ public class weapon : MonoBehaviour
         }
     }
 }
-
